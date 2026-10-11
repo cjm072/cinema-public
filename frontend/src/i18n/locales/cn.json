@@ -1,0 +1,62 @@
+{
+  "header": {
+    "home": "首页",
+    "movies": "电影",
+    "logout": "登出",
+    "top10movies": "十大电影",
+    "total": "总计",
+    "reviewSummary": "订单摘要",
+    "movie": "电影",
+    "cinema": "影院",
+    "date": "日期",
+    "time": "时间",
+    "hall": "影厅",
+    "seat": "座位",
+    "seats": "座位",
+    "payment": "支付",
+    "paymentDetails": "支付详情",
+    "TotalAmount": "总金额",
+    "paymentSuccessful": "支付成功"
+  },
+  "button": {
+    "login": "登录",
+    "register": "注册",
+    "buyNow": "立即购买",
+    "buyTicketsNow": "立即购票",
+    "confirm": "确认",
+    "checkoutAndPay": "结账并支付",
+    "payNow": "立即支付",
+    "processing": "处理中...",
+    "continueToMyTickets": "继续到我的电影票"
+},
+  "ticket": {
+    "myTickets": "我的电影票",
+    "active": "有效",
+    "history": "历史",
+    "ticket": "电影票",
+    "noTicketsFound": "未找到电影票。"
+  },
+  "movie": {
+    "runningTime": "片长",
+    "genre": "类型",
+    "spokenLanguage": "语言",
+    "subtitles": "字幕",
+    "director": "导演",
+    "cast": "演员",
+    "description": "简介"
+  },
+  "showtime": {
+    "selectDate": "选择日期",
+    "selectCinemaAndTime": "选择影院和时间"
+  },
+  "seat": {
+    "screen": "银幕",
+    "seatsHeldFor": "座位保留时间",
+    "selectedSeats": "已选座位",
+    "noSeatsSelected": "未选择座位"
+  },
+  "payment": {
+    "paymentSuccessfulText": "谢谢！您的预订已确认。",
+    "status": "状态"
+  }
+}

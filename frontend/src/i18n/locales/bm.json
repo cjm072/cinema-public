@@ -1,0 +1,62 @@
+{
+  "header": {
+    "home": "Laman Utama",
+    "movies": "Filem",
+    "logout": "Log Keluar",
+    "top10movies": "10 Filem Teratas",
+    "total": "Jumlah",
+    "reviewSummary": "Semak Ringkasan",
+    "movie": "Filem",
+    "cinema": "Pawagam",
+    "date": "Tarikh",
+    "time": "Masa",
+    "hall": "Dewan",
+    "seat": "Tempat Duduk",
+    "seats": "Tempat Duduk",
+    "payment": "Pembayaran",
+    "paymentDetails": "Butiran Pembayaran",
+    "TotalAmount": "Jumlah Keseluruhan",
+    "paymentSuccessful": "Pembayaran Berjaya"
+  },
+  "button": {
+    "login": "Log Masuk",
+    "register": "Daftar",
+    "buyNow": "BELI SEKARANG",
+    "buyTicketsNow": "Beli Tiket Sekarang",
+    "confirm": "Sahkan",
+    "checkoutAndPay": "Bayar & Selesaikan",
+    "payNow": "Bayar Sekarang",
+    "processing": "Sedang Diproses...",
+    "continueToMyTickets": "Teruskan ke Tiket Saya"
+  },
+  "ticket": {
+    "myTickets": "Tiket Saya",
+    "active": "Aktif",
+    "history": "Sejarah",
+    "ticket": "Tiket",
+    "noTicketsFound": "Tiada tiket dijumpai."
+  },
+  "movie": {
+    "runningTime": "Masa Berjalan",
+    "genre": "Genre",
+    "spokenLanguage": "Bahasa Lisan",
+    "subtitles": "Sarikata",
+    "director": "Pengarah",
+    "cast": "Pelakon",
+    "description": "Penerangan"
+  },
+  "showtime": {
+    "selectDate": "Pilih Tarikh",
+    "selectCinemaAndTime": "Pilih Pawagam & Masa"
+  },
+  "seat": {
+    "screen": "Skrin",
+    "seatsHeldFor": "Tempat duduk ditahan untuk",
+    "selectedSeats": "Tempat Duduk Terpilih",
+    "noSeatsSelected": "Tiada Tempat Duduk Dipilih"
+  },
+  "payment": {
+    "paymentSuccessfulText": "Terima kasih! Tempahan anda telah disahkan.",
+    "status": "Status"
+  }
+}

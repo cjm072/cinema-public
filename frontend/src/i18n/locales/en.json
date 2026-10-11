@@ -1,0 +1,62 @@
+{
+  "header": {
+    "home": "Home",
+    "movies": "Movies",
+    "logout": "Logout",
+    "top10movies": "Top 10 Movies",
+    "total": "Total",
+    "reviewSummary": "Review Summary",
+    "movie": "Movie",
+    "cinema": "Cinema",
+    "date": "Date",
+    "time": "Time",
+    "hall": "Hall",
+    "seat": "Seat",
+    "seats": "Seats",
+    "payment": "Payment",
+    "paymentDetails": "Payment Details",
+    "TotalAmount": "Total Amount",
+    "paymentSuccessful": "Payment Successful"
+  },
+  "button": {
+    "login": "Login",
+    "register": "Register",
+    "buyNow": "BUY NOW",
+    "buyTicketsNow": "Buy Tickets Now",
+    "confirm": "Confirm",
+    "checkoutAndPay": "Checkout & Pay",
+    "payNow": "Pay Now",
+    "processing": "Processing...",
+    "continueToMyTickets": "Continue to My Tickets"
+  },
+  "ticket": {
+    "myTickets": "My Tickets",
+    "active": "Active",
+    "history": "History",
+    "ticket": "Ticket(s)",
+    "noTicketsFound": "No tickets found."
+  },
+  "movie": {
+    "runningTime": "Running Time",
+    "genre": "Genre",
+    "spokenLanguage": "Spoken Language",
+    "subtitles": "Subtitles",
+    "director": "Director",
+    "cast": "Cast",
+    "description": "Description"
+  },
+  "showtime": {
+    "selectDate": "Select Date",
+    "selectCinemaAndTime": "Select Cinema & Time"
+  },
+  "seat": {
+    "screen": "Screen",
+    "seatsHeldFor": "Seats held for",
+    "selectedSeats": "Selected Seats",
+    "noSeatsSelected": "No Seats Selected"
+  },
+  "payment": {
+    "paymentSuccessfulText": "Thank you! Your booking has been confirmed.",
+    "status": "Status"
+  }
+}
