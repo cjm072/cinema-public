@@ -10,3 +10,7 @@ export const createPaymentIntent = (bookingId) => {
 export const confirmPayment = (bookingId) => {
   return api.post(`http://localhost:8000/api/bookings/${bookingId}/confirm-payment`)
 }
+
+export const getPaymentStatus = (bookingId) => {
+    return api.get(`/bookings/${bookingId}/payment-status`)
+}

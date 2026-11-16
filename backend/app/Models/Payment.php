@@ -16,6 +16,7 @@ class Payment extends Model
         'method',
         'status',
         'payment_time',
+        'stripe_payment_intent_id',
     ];
 
     protected $dates = [

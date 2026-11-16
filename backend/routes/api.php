@@ -21,6 +21,7 @@ use App\Http\Controllers\Admin\ShowtimeController as AdminShowtimeController;
 // ======================================================
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/stripe/webhook', [PaymentController::class, 'handleWebhook']);
 
 
 // ======================================================
@@ -80,6 +81,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Payments
     // --------------------------------------------------
     Route::post('/payment-intent', [PaymentController::class, 'createPaymentIntent']);
+    Route::get('/bookings/{bookingId}/payment-status', [PaymentController::class, 'getPaymentStatus']);
 
 
     // --------------------------------------------------

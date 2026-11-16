@@ -1,38 +1,51 @@
 <template>
-  <div class="success-page">
-    <div class="success-card">
-      
-      <div class="icon">✅</div>
+  <div class="success-card">
 
-      <h1>{{ t('header.paymentSuccessful') }}</h1>
-      <p class="subtitle">
-        {{ t('payment.paymentSuccessfulText') }}
-      </p>
-
-      <div class="payment-info">
-        <!-- <div class="info-row">
-          <span>Payment Intent</span>
-          <span class="value">{{ paymentIntent }}</span>
-        </div> -->
-
-        <div class="info-row">
-          <span>{{ t('payment.status') }}</span>
-          <span class="value success-text">{{ status }}</span>
-        </div>
+      <!-- Checking payment -->
+      <div v-if="status === 'checking' || status === 'pending'">
+          <h1>Verifying Payment</h1>
+          <p>Please wait while we verify your payment.</p>
       </div>
 
-      <button class="tickets-btn" @click="goToTickets">
-        {{ t('button.continueToMyTickets') }}
-      </button>
+      <!-- Payment successful -->
+      <div v-else-if="status === 'completed'">
+          <div class="icon">✅</div>
 
-    </div>
+          <h1>{{ t('header.paymentSuccessful') }}</h1>
+
+          <p class="subtitle">
+              {{ t('payment.paymentSuccessfulText') }}
+          </p>
+
+          <button class="tickets-btn" @click="goToTickets">
+              {{ t('button.continueToMyTickets') }}
+          </button>
+      </div>
+
+      <!-- Payment failed -->
+      <div v-else-if="status === 'failed'">
+          <div class="icon">❌</div>
+
+          <h1>Payment Failed</h1>
+
+          <p class="subtitle">
+              Your payment was unsuccessful. Please try again.
+          </p>
+      </div>
+
+      <!-- Error -->
+      <div v-else>
+          <h1>Unable to Check Payment</h1>
+          <p>{{ errorMessage }}</p>
+      </div>
+
   </div>
 </template>
 
 <script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { computed, onMounted } from 'vue'
-import { confirmPayment } from '@/api/payment'
+import { getPaymentStatus } from '@/api/payment'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -40,26 +53,65 @@ const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 
-// Stripe adds these to URL after redirect
-const status = computed(() => route.query.redirect_status || 'succeeded')
-
-function goToTickets() {
-  router.push('/ticket')
-}
-
 const bookingId = route.query.booking_id
 
-const paymentIntent = route.query.payment_intent
+const status = ref('checking')
+const bookingStatus = ref('pending')
+const errorMessage = ref('')
+
+let pollingInterval = null
+
+async function checkPaymentStatus() {
+    try {
+        const response = await getPaymentStatus(bookingId)
+
+        status.value = response.data.status
+        bookingStatus.value = response.data.booking_status
+
+        // Stop polling when payment reaches a final state
+        if (
+            status.value === 'completed' ||
+            status.value === 'failed'
+        ) {
+            clearInterval(pollingInterval)
+            pollingInterval = null
+        }
+
+    } catch (error) {
+        console.error(
+            'Failed to retrieve payment status:',
+            error.response?.data || error.message
+        )
+
+        errorMessage.value = 'Unable to retrieve payment status.'
+    }
+}
 
 onMounted(async () => {
-  try {
-    if (!bookingId) return
+    if (!bookingId) {
+        status.value = 'error'
+        errorMessage.value = 'Booking ID is missing.'
+        return
+    }
 
-    await confirmPayment(bookingId)
-  } catch (err) {
-    console.error('Confirm payment failed:', err.response?.data || err.message)
-  }
+    // Check immediately
+    await checkPaymentStatus()
+
+    // Continue checking while payment is pending
+    if (status.value === 'pending') {
+        pollingInterval = setInterval(checkPaymentStatus, 2000)
+    }
 })
+
+onBeforeUnmount(() => {
+    if (pollingInterval) {
+        clearInterval(pollingInterval)
+    }
+})
+
+function goToTickets() {
+    router.push('/ticket')
+}
 </script>
 
 <style scoped lang="scss">
